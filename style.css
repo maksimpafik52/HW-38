@@ -1,0 +1,93 @@
+body {
+    display: flex;
+    justify-content: center;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin: 0 auto;
+
+    width: 100%;
+    max-width: 800px;
+}
+
+.card:first-child {
+    grid-column: span 2;
+}
+
+
+.img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border-radius: 5px;
+}
+
+.card {
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.card:hover {
+    transition: translateY(-6px);
+
+    box-shadow: 0px 14px 18px rgba(0, 0, 0, 0.5);
+}
+
+.product-action {
+    opacity: 0;
+}
+
+.product-action:hover {
+    transition: opacity 250ms ease-out 100ms;
+}
+
+.product-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.btn {
+    background-color: rgb(50, 60, 40);
+    border-radius: 10px;
+    color: white;
+    margin: 15px;
+}
+
+.btn:hover {
+    background-color: rgb(38, 50, 27);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.product-action {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 200ms ease-in;
+}
+
+.btn {
+    opacity: 0;
+    transition: opacity 250ms ease-in;
+}
+
+.card:hover .product-action {
+    opacity: 1;
+    transition: opacity 200ms ease-out;
+}
+
+.card:hover .btn {
+    opacity: 1;
+    transition: opacity 250ms ease-out 200ms;
+}
